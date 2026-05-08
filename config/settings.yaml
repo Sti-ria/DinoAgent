@@ -1,0 +1,110 @@
+# 默认截图区域。
+# 每个人自己的真实截图区域由 config/local_settings.yaml 覆盖。
+capture_region:
+  left: 0
+  top: 0
+  width: 1200
+  height: 300
+
+debug: true
+show_binary: true
+auto_start: true
+
+controller:
+  jump_key: space
+  duck_key: down
+
+  # 小仙人掌要尽快落地
+  short_jump_duration: 0.048
+
+  # 普通跳
+  normal_jump_duration: 0.075
+
+  # 只给真正大仙人掌 / 极近连续仙人掌用
+  long_jump_duration: 0.23
+
+  min_jump_interval: 0.12
+
+
+detector:
+  thresh: 128
+  min_contour_area: 30
+
+  # 忽略截图顶部区域，避免识别分数
+  ignore_top_ratio: 0.16
+
+  # 恐龙一般在截图左侧
+  dino_search_ratio: 0.32
+
+  # 障碍物必须在恐龙右侧一定距离之后
+  obstacle_margin: 12
+
+  ground_tolerance: 14
+
+  # bird 检测参数
+  bird_above_ground: 25
+  bird_aspect_ratio: 1.20
+  bird_min_ground_gap: 8
+
+speed:
+  initial_speed: 380.0
+  ema_alpha: 0.25
+  min_valid_speed: 120.0
+  max_valid_speed: 1400.0
+  max_match_dx: 90
+
+decision:
+  # cactus 基础触发距离
+  short_jump_threshold: 95
+  normal_jump_threshold: 125
+  long_jump_threshold: 145
+
+  # bird 触发距离
+  duck_threshold: 135
+  bird_jump_threshold: 150
+
+  # 速度动态补偿
+  short_jump_reaction_time: 0.20
+  normal_jump_reaction_time: 0.26
+  long_jump_reaction_time: 0.34
+  duck_reaction_time: 0.30
+  bird_jump_reaction_time: 0.32
+
+  max_short_jump_threshold: 170
+  max_normal_jump_threshold: 215
+  max_long_jump_threshold: 285
+  max_duck_threshold: 240
+  max_bird_jump_threshold: 250
+
+  big_cactus_height: 72
+  wide_obstacle_width: 55
+
+  cluster_gap: 35
+  max_cluster_gap: 75
+  cluster_gap_speed_factor: 0.025
+  reference_speed: 520
+  wide_cluster_width: 95
+
+  # bird 高度判断，优先用 bird 到地面的距离判断
+  # ground_gap 越小，鸟越低
+  # <= 35：低鸟，跳
+  # <= 85：中鸟，低头
+  # > 85：高鸟，不处理
+  bird_low_ground_gap: 35
+  bird_mid_ground_gap: 85
+
+  # 备用：如果没有 ground_gap，再用 dino 相对高度
+  bird_ignore_bottom_ratio: 0.12
+  bird_duck_bottom_ratio: 0.68
+
+  bird_duck_extra_hold: 0.14
+  min_duck_hold_time: 0.24
+  max_duck_hold_time: 0.55
+
+  jump_cooldown: 0.13
+  duck_hold_time: 0.25
+
+
+
+game_state:
+  enable_game_over_detection: false
